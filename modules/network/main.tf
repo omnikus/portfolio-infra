@@ -63,7 +63,7 @@ resource "aws_route_table_association" "public" {
   route_table_id = aws_route_table.public.id
 }
 
-output " vpc_id"{
+output "vpc_id"{
   value = aws_vpc.this.id
 }
 
