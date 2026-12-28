@@ -41,3 +41,10 @@ variable "enable_eks" {
   type        = bool
   default     = false
 }
+
+
+variable "github_repository" {
+  description = "GitHub repository allowed to assume the CI role"
+  type        = string
+  default     = "omnikus/portfolio-api"
+}
