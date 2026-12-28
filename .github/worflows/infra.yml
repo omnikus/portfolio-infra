@@ -1,0 +1,17 @@
+name: infra
+
+
+on:
+    pull_request:
+    push:
+        branch: [main]
+
+permissions:
+    contents: read
+
+
+jobs:
+    static:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
