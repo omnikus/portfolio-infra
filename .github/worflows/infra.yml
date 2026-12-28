@@ -4,7 +4,7 @@ name: infra
 on:
     pull_request:
     push:
-        branch: [main]
+        branches: [main]
 
 permissions:
     contents: read
@@ -15,3 +15,27 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v7
+
+            - uses: hashicorp/setup-terraform@v4
+
+            - name: Format check
+              run: terraform fmt -check -recursive
+
+            - name: Validate
+              working-directory: envs/dev
+              run: |
+                terraform init -backend=false
+                terraform validate
+
+            - uses: terraform-linters/setup-tflint@v6
+
+            - name: TFLint
+              run: |
+                tflint --init
+                tflint --recursive
+
+            - name: Checkov (security scan)
+              run: |
+                pip install checkov
+                checkov -d . --quiet --soft-fail
+
