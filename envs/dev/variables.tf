@@ -24,13 +24,20 @@ variable "azs" {
 
 
 variable "use_localstack" {
-  description = "Point the provider at LocalStack instead of real AWS."
+  description = "Point the provider at LocalStack instead of real AWS"
   type        = bool
   default     = false
 }
 
 variable "localstack_endpoint" {
-  description = "LocalStack edge endpoint."
+  description = "LocalStack edge endpoint"
   type        = string
   default     = "http://localhost:4566"
+}
+
+
+variable "enable_eks" {
+  description = "Create the EKS cluster"
+  type        = bool
+  default     = false
 }
