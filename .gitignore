@@ -1,3 +1,11 @@
 .env
 
 localstack-data/
+
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!example.tfvars
+crash.log
+backend.hcl
