@@ -51,6 +51,6 @@ variable "github_repository" {
 
 variable "enable_ecr" {
   description = "Create ECR repository. Ser false for localstack"
-  type = bool
-  default = true
+  type        = bool
+  default     = true
 }

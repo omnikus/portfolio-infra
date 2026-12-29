@@ -1,5 +1,5 @@
 data "aws_caller_identity" "current" {
-  
+
 }
 
 locals {
@@ -14,7 +14,7 @@ module "network" {
 }
 
 module "ecr" {
-  count = var.enable_ecr ? 1 : 0
+  count  = var.enable_ecr ? 1 : 0
   source = "../../modules/ecr"
   name   = local.ecr_name
 }
