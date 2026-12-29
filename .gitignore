@@ -9,6 +9,5 @@ localstack-data/
 !example.tfvars
 crash.log
 backend.hcl
-envs/dev/.terraform.lock.hcl
 
 env/
