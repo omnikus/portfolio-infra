@@ -39,3 +39,32 @@ jobs:
                 pip install checkov
                 checkov -d . --skip-path localstack-data --quiet --soft-fail
 
+    localstack-apply:
+      runs-on: ubuntu-latest
+      needs: static
+      if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+
+      steps:
+          - uses: actions/checkout@v7
+
+          - uses: hashicorp/setup-terraform@v4
+
+          - name: Start LocalStack
+            env:
+              LOCALSTACK_AUTH_TOKEN: ${{ secrets.LOCALSTACK_AUTH_TOKEN }}
+            run: docker compose up -d --wait
+          
+          - name: Apply againts LocalStack
+            working-directory: envs/dev
+            run: |
+              terraform init
+              terraform apply -auto-approve -var use_localstack=true -var enable_ecr=false
+          
+          - name: Show outputs
+            working-directory: envs/dev
+            run: terraform output
+
+          - name: Destroy
+            if: always()
+            working-directory: envs/dev
+            run: terraform destroy -auto-approve -var use_localstack=true -var enable_ecr=false
