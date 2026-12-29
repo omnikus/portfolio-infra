@@ -3,7 +3,7 @@ output "vpc_id" {
 }
 
 output "ecr_repository_url" {
-  value = module.ecr.repository_url
+  value = var.enable_ecr ? module.ecr[0].repository_url : null
 }
 
 output "github_actions_role_arn" {
