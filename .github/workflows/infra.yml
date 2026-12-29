@@ -52,7 +52,18 @@ jobs:
           - name: Start LocalStack
             env:
               LOCALSTACK_AUTH_TOKEN: ${{ secrets.LOCALSTACK_AUTH_TOKEN }}
-            run: docker compose up -d --wait
+            run: |
+              docker compose up -d --wait
+              for i in $(seq 1 60); do
+                  if curl -sf http://localhost:4566/_localstack/health > /dev/null; then
+                    echo "LocalStack is ready"
+                    exit 0
+                  fi
+                  sleep 2
+                done
+                echo "LocalStack did not become ready"
+                docker compose logs localstack
+                exit 1
           
           - name: Apply againts LocalStack
             working-directory: envs/dev
@@ -68,3 +79,7 @@ jobs:
             if: always()
             working-directory: envs/dev
             run: terraform destroy -auto-approve -var use_localstack=true -var enable_ecr=false
+
+          - name: LocalStack logs
+            if: failure()
+            run: docker compose logs localstack
