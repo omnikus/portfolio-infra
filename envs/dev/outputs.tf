@@ -8,7 +8,7 @@ output "ecr_repository_url" {
 
 output "github_actions_role_arn" {
   description = "Role that Github Actions assumes through oidc"
-  value = module.github_oidc.role_arn
+  value       = module.github_oidc.role_arn
 }
 
 output "eks_cluster_name" {
