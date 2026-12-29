@@ -9,3 +9,5 @@ localstack-data/
 !example.tfvars
 crash.log
 backend.hcl
+
+env/
