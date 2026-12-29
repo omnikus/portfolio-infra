@@ -10,3 +10,5 @@ localstack-data/
 crash.log
 backend.hcl
 envs/dev/.terraform.lock.hcl
+
+env/
