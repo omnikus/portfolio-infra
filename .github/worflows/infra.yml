@@ -37,5 +37,5 @@ jobs:
             - name: Checkov (security scan)
               run: |
                 pip install checkov
-                checkov -d . --quiet --soft-fail
+                checkov -d . --skip-path localstack-data --quiet --soft-fail
 
