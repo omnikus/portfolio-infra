@@ -43,7 +43,7 @@ resource "aws_subnet" "private" {
   count = length(var.azs)
 
   vpc_id            = aws_vpc.this.id
-  cidr_block        = cidrsubnet(var.vpc_cidr, 8, count.index)
+  cidr_block        = cidrsubnet(var.vpc_cidr, 8, count.index + 10)
   availability_zone = var.azs[count.index]
 
   tags = { Name = "${var.name}-private-${count.index}" }
